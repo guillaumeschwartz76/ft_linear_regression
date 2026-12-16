@@ -173,16 +173,11 @@ Le fichier doit contenir deux colonnes :
 Lancer le programme d'entraînement :
 
 ```bash
-python3 <nom_du_script>.py
+python3 training.py 
 ```
 
 À la fin de l'entraînement, le programme :
-
-1. Calcule les paramètres de la régression.
-2. Convertit les paramètres vers l'échelle originale.
-3. Évalue les performances du modèle avec R².
-4. Affiche le graphique de régression.
-5. Sauvegarde les paramètres entraînés dans `result.txt`.
+ . Sauvegarde les paramètres entraînés dans `result.txt`.
 
 Le fichier `result.txt` contient les deux paramètres du modèle :
 
@@ -191,7 +186,11 @@ theta0
 theta1
 ```
 
-Ils peuvent ensuite être utilisés par le programme de prédiction afin d'estimer le prix d'une voiture à partir de son kilométrage.
+Ils peuvent ensuite être utilisés par le programme de prédiction afin d'estimer le prix d'une voiture à partir de son kilométrage et afficher le graphe.
+
+```bash
+python3 predict_price.py
+```
 
 ## Compétences développées
 
