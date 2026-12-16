@@ -1,49 +1,49 @@
 # ft_linear_regression
 
-## Introduction
+## Présentation
 
-**ft_linear_regression** is a machine learning project developed as part of the 42 curriculum.
+**ft_linear_regression** est un projet réalisé dans le cadre du cursus de l'école 42.
 
-The objective is to implement a simple linear regression algorithm from scratch using Python, in order to predict a car's price based on its mileage.
+L'objectif est de développer un premier algorithme de Machine Learning en Python : une régression linéaire simple permettant de prédire le prix d'une voiture à partir de son kilométrage.
 
-The model is trained using **Gradient Descent**, an optimization algorithm that iteratively adjusts the model parameters to minimize prediction errors.
+Le modèle est entraîné à l'aide de l'algorithme de **descente de gradient (Gradient Descent)**, qui ajuste progressivement ses paramètres afin de minimiser l'erreur entre les prix réels et les prix estimés.
 
-This project provides an introduction to fundamental machine learning concepts, including data normalization, model training, optimization and performance evaluation.
+Ce projet permet de découvrir les concepts fondamentaux du Machine Learning : normalisation des données, entraînement d'un modèle, optimisation mathématique et évaluation des prédictions.
 
-## Project Objectives
+## Objectifs du projet
 
-The goal is to build a linear regression model capable of estimating a car's price based on its mileage.
+Développer un modèle capable d'estimer le prix d'une voiture en fonction de son kilométrage.
 
-The hypothesis function is:
+Le modèle repose sur une fonction linéaire :
 
-```
-estimatePrice(mileage) = θ0 + (θ1 ∗ mileage)
-```
+$$
+estimatePrice(km) = \theta_0 + \theta_1 \times km
+$$
 
-Where:
+Avec :
 
-- `km` represents the car's mileage.
-- `θ0` is the intercept.
-- `θ1` is the slope of the regression line.
+- `km` : kilométrage du véhicule.
+- `θ0` : ordonnée à l'origine (intercept).
+- `θ1` : coefficient directeur (pente de la droite).
 
-The model initially starts with both parameters set to zero. They are progressively updated during the training process using Gradient Descent.
+Les deux paramètres sont initialisés à zéro, puis ajustés progressivement pendant la phase d'entraînement.
 
-## Technologies
+## Technologies utilisées
 
-- **Python** – Main programming language.
-- **Pandas** – CSV data loading and dataset manipulation.
-- **NumPy** – Numerical operations and data visualization support.
-- **Matplotlib** – Plotting the dataset and regression line.
+- **Python** : langage principal du projet.
+- **Pandas** : chargement et manipulation des données CSV.
+- **NumPy** : opérations numériques et génération de données pour la visualisation.
+- **Matplotlib** : représentation graphique des données et de la droite de régression.
 
-The regression algorithm and Gradient Descent calculations are implemented manually, without relying on pre-built linear regression functions such as `numpy.polyfit`.
+Les calculs de régression linéaire et la descente de gradient sont implémentés manuellement, sans utiliser de fonction préconstruite comme `numpy.polyfit`.
 
-## How It Works
+## Fonctionnement de l'algorithme
 
-### 1. Data Loading
+### 1. Chargement des données
 
-The training program reads a CSV dataset containing car mileage and corresponding prices.
+Le programme d'entraînement récupère les données depuis un fichier CSV contenant le kilométrage et le prix correspondant à chaque véhicule.
 
-Expected dataset structure:
+Exemple de structure du fichier :
 
 | km | price |
 |---:|---:|
@@ -52,158 +52,166 @@ Expected dataset structure:
 | 150500 | 4400 |
 | 185530 | 4450 |
 
-The program also handles common file loading errors, such as missing files, invalid CSV formats and permission issues.
+Le chargement des données inclut également la gestion de plusieurs erreurs possibles : fichier introuvable, format CSV incorrect ou problème de permissions.
 
-### 2. Data Normalization
+### 2. Normalisation des données
 
-Before training, the mileage and price values are normalized using **Min-Max Normalization**.
+Avant l'entraînement, les valeurs de kilométrage et de prix sont normalisées à l'aide de la méthode **Min-Max Scaling**.
 
-The normalization formula is:
+La formule utilisée est :
 
-\[
-x_{norm} = \frac{x-x_{min}}{x_{max}-x_{min}}
-\]
+$$
+x_{normalise} = \frac{x-x_{min}}{x_{max}-x_{min}}
+$$
 
-This transforms the values into a range between 0 and 1.
+Cette transformation ramène les valeurs dans un intervalle compris entre 0 et 1.
 
-Normalization helps Gradient Descent converge more consistently by reducing the difference in scale between mileage and price.
+La normalisation permet de travailler sur des variables ayant des échelles différentes et facilite la convergence de la descente de gradient.
 
-### 3. Gradient Descent
+### 3. Descente de gradient (Gradient Descent)
 
-The model uses Gradient Descent to find the optimal values of `θ0` and `θ1`.
+L'algorithme utilise la descente de gradient pour déterminer les valeurs optimales de `θ0` et `θ1`.
 
-At each iteration, the algorithm calculates the prediction error for every training example:
+À chaque itération, le programme calcule l'erreur entre le prix estimé et le prix réel pour chaque observation :
 
-\[
-error_i = estimatePrice(km_i)-price_i
-\]
+$$
+error_i = estimatePrice(km_i) - price_i
+$$
 
-The gradients are calculated using:
+Les gradients sont ensuite calculés :
 
-\[
-gradient_{\theta_0} = \frac{1}{m}\sum_{i=0}^{m-1} error_i
-\]
+**Gradient de θ0 :**
 
-\[
-gradient_{\theta_1} = \frac{1}{m}\sum_{i=0}^{m-1} error_i \times km_i
-\]
+$$
+gradient_{\theta_0} =
+\frac{1}{m}
+\sum_{i=0}^{m-1} error_i
+$$
 
-The parameters are then updated:
+**Gradient de θ1 :**
 
-\[
+$$
+gradient_{\theta_1} =
+\frac{1}{m}
+\sum_{i=0}^{m-1} error_i \times km_i
+$$
+
+Les paramètres sont ensuite mis à jour :
+
+$$
 \theta_0 = \theta_0 - \alpha \times gradient_{\theta_0}
-\]
+$$
 
-\[
+$$
 \theta_1 = \theta_1 - \alpha \times gradient_{\theta_1}
-\]
+$$
 
-Where:
+Avec :
 
-- `m` is the number of training examples.
-- `α` is the learning rate.
-- `θ0` and `θ1` are the model parameters.
+- `m` : nombre d'observations dans le jeu de données.
+- `α` : taux d'apprentissage (*Learning Rate*).
+- `θ0` et `θ1` : paramètres du modèle.
 
-The training process runs for **10,000 iterations**, using a learning rate of `0.01`.
+Dans cette implémentation, l'entraînement utilise un taux d'apprentissage de `0.01` et effectue `10 000` itérations.
 
-Both parameters are updated at each iteration using the gradients calculated from the same previous parameter values.
+Les deux paramètres sont mis à jour simultanément à partir des gradients calculés avant leur modification.
 
-### 4. Parameter Conversion
+### 4. Conversion des paramètres
 
-Since the model is trained using normalized data, the resulting parameters must be converted back to the original mileage and price scales.
+L'entraînement étant réalisé sur des données normalisées, les paramètres obtenus doivent être reconvertis pour retrouver l'échelle originale des données.
 
-This allows the final model to make predictions using actual mileage values and return estimated prices in the original dataset's units.
+Cette étape permet d'utiliser le modèle avec des kilométrages réels et d'obtenir des estimations de prix dans l'unité d'origine du dataset.
 
-### 5. Model Evaluation
+### 5. Évaluation du modèle
 
-The model's performance is evaluated using the **coefficient of determination (R²)**.
+La performance du modèle est évaluée à l'aide du **coefficient de détermination R²**.
 
-\[
+$$
 R^2 = 1 - \frac{SS_{res}}{SS_{tot}}
-\]
+$$
 
-Where:
+Avec :
 
-- `SS_res` represents the sum of squared prediction errors.
-- `SS_tot` represents the total sum of squared differences from the mean price.
+- `SS_res` : somme des carrés des erreurs entre les prix réels et les prix estimés.
+- `SS_tot` : somme des carrés des écarts entre les prix réels et leur moyenne.
 
-An R² value closer to 1 indicates that the model explains a larger proportion of the price variation in the training dataset.
+Une valeur de R² proche de 1 indique que le modèle explique une grande partie de la variation des prix observés.
 
-### 6. Data Visualization
+### 6. Visualisation des résultats
 
-Matplotlib is used to display:
+La bibliothèque Matplotlib permet de représenter graphiquement :
 
-- The original dataset as a scatter plot.
-- The regression line calculated by the trained model.
+- Les données originales sous forme de nuage de points.
+- La droite de régression calculée par le modèle.
 
-This visualization makes it possible to compare the model's predictions with the actual data.
+Cette visualisation permet de comparer les prédictions du modèle avec les données réelles et d'observer la qualité de l'ajustement.
 
 ## Installation
 
-Clone the repository:
+Cloner le dépôt Git :
 
 ```bash
 git clone <repository-url>
 cd ft_linear_regression
 ```
 
-Install the required dependencies:
+Installer les dépendances :
 
 ```bash
 pip install pandas numpy matplotlib
 ```
 
-## Usage
+## Utilisation
 
-Place the training dataset in the project directory under the name `data.csv`.
+Placer le fichier de données `data.csv` dans le répertoire du projet.
 
-The dataset must contain two columns:
+Le fichier doit contenir deux colonnes :
 
-- `km`: car mileage.
-- `price`: corresponding car price.
+- `km` : kilométrage du véhicule.
+- `price` : prix correspondant.
 
-Run the training program:
+Lancer le programme d'entraînement :
 
 ```bash
-python3 <training_script>.py
+python3 <nom_du_script>.py
 ```
 
-After training, the program:
+À la fin de l'entraînement, le programme :
 
-1. Calculates the regression parameters.
-2. Converts them back to the original data scale.
-3. Evaluates the model using R².
-4. Displays the regression graph.
-5. Saves the trained parameters in `result.txt`.
+1. Calcule les paramètres de la régression.
+2. Convertit les paramètres vers l'échelle originale.
+3. Évalue les performances du modèle avec R².
+4. Affiche le graphique de régression.
+5. Sauvegarde les paramètres entraînés dans `result.txt`.
 
-The resulting file contains:
+Le fichier `result.txt` contient les deux paramètres du modèle :
 
 ```text
 theta0
 theta1
 ```
 
-These parameters can then be used by the prediction program to estimate a car's price for a given mileage.
+Ils peuvent ensuite être utilisés par le programme de prédiction afin d'estimer le prix d'une voiture à partir de son kilométrage.
 
-## Skills Developed
+## Compétences développées
 
-Through this project, I gained practical experience in:
+Ce projet m'a permis de développer des compétences dans plusieurs domaines :
 
-- Understanding and implementing a fundamental machine learning algorithm.
-- Applying Gradient Descent to optimize model parameters.
-- Working with mathematical formulas and numerical computations.
-- Normalizing datasets before training.
-- Evaluating model performance using statistical metrics.
-- Loading and processing CSV datasets with Python.
-- Visualizing data and regression results.
-- Handling file operations and common exceptions.
+- Compréhension et implémentation d'un algorithme fondamental de Machine Learning.
+- Utilisation de la descente de gradient pour optimiser des paramètres.
+- Manipulation de formules mathématiques et de calculs numériques.
+- Normalisation et préparation de jeux de données.
+- Évaluation des performances d'un modèle statistique.
+- Chargement et traitement de fichiers CSV avec Python.
+- Visualisation de données et de résultats.
+- Gestion des fichiers et des erreurs.
 
-## Possible Improvements
+## Améliorations possibles
 
-Potential improvements include:
+Quelques pistes d'amélioration :
 
-- Implementing a configurable learning rate and number of iterations.
-- Adding input validation and handling edge cases in the dataset.
-- Comparing different normalization techniques.
-- Monitoring the evolution of the training error.
-- Improving the prediction program with additional input validation.
+- Rendre le taux d'apprentissage et le nombre d'itérations configurables.
+- Ajouter davantage de contrôles sur les données en entrée.
+- Comparer différentes méthodes de normalisation.
+- Suivre l'évolution de l'erreur pendant l'entraînement.
+- Améliorer la validation des données saisies dans le programme de prédiction.
